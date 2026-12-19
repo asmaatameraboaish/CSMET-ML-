@@ -1,0 +1,14 @@
+# ==========================================
+# Install dependencies:
+#   pip install -r requirements.txt
+#
+# Run the application:
+#   streamlit run app.py
+# ==========================================
+
+streamlit
+pandas
+requests
+scikit-learn
+deep-translator
+extra-streamlit-components
