@@ -1,0 +1,289 @@
+
+/* ==========================================
+   1. COLOR PALETTE & GLOBAL SETTINGS
+========================================== */
+
+:root {
+    --primary: #7561D9;
+    --primary-light: #EEEAFE;
+    --primary-dark: #6250C4;
+
+    --navy: #20243B;
+    --navy-light: #2C314B;
+
+    --background: #F5F6FA;
+    --surface: #FFFFFF;
+
+    --text: #20243B;
+    --muted: #85899C;
+
+    --border: #EAEBF1;
+
+    --success: #299D75;
+    --danger: #E46F79;
+}
+
+
+/* ==========================================
+   2. MAIN APPLICATION
+========================================== */
+
+.stApp {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: sans-serif;
+}
+
+.block-container {
+    max-width: 1500px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+
+/* ==========================================
+   3. SIDEBAR
+========================================== */
+
+[data-testid="stSidebar"] {
+    background-color: var(--navy);
+    border-right: 1px solid var(--navy-light);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background-color: var(--navy);
+}
+
+[data-testid="stSidebar"] * {
+    color: #E9EAF2;
+}
+
+/* Sidebar radio navigation */
+
+[data-testid="stSidebar"] .stRadio label {
+    color: #D0D2DF;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+[data-testid="stSidebar"] .stRadio [role="radiogroup"] {
+    gap: 8px;
+}
+
+
+/* ==========================================
+   4. BRAND
+========================================== */
+
+.brand {
+    font-size: 27px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -1px;
+    margin-bottom: 0;
+}
+
+.brand-icon {
+    color: #A994FF;
+}
+
+.brand-caption {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #9298B3;
+    margin-top: 5px;
+    margin-bottom: 35px;
+}
+
+
+/* ==========================================
+   5. NAVIGATION LABELS
+========================================== */
+
+.nav-label {
+    color: #858BA6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================
+   6. PAGE HEADINGS
+========================================== */
+
+.page-title {
+    color: var(--text);
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+
+/* ==========================================
+   7. METRIC CARDS
+========================================== */
+
+.metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 21px;
+    min-height: 135px;
+    box-shadow: 0 3px 12px rgba(32, 36, 59, 0.025);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(32, 36, 59, 0.07);
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 13px;
+}
+
+.metric-value {
+    color: var(--text);
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.metric-note {
+    color: #9296A8;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+
+/* ==========================================
+   8. CONTENT CARDS
+========================================== */
+
+.content-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(32, 36, 59, 0.025);
+}
+
+
+/* ==========================================
+   9. BUTTONS
+========================================== */
+
+.stButton > button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 20px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.stButton > button:hover {
+    background-color: var(--primary-dark);
+    color: white;
+    border: none;
+}
+
+
+/* ==========================================
+   10. INPUTS
+========================================== */
+
+.stTextInput input,
+.stNumberInput input {
+    border-radius: 9px;
+}
+
+.stSelectbox [data-baseweb="select"] {
+    border-radius: 9px;
+}
+
+.stSlider {
+    padding-top: 8px;
+}
+
+
+/* ==========================================
+   11. DATA TABLES
+========================================== */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   12. ALERTS
+========================================== */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+
+/* ==========================================
+   13. DIVIDERS
+========================================== */
+
+hr {
+    border-color: var(--border);
+}
+
+
+/* ==========================================
+   14. HIDE DEFAULT FOOTER
+========================================== */
+
+footer {
+    visibility: hidden;
+}
+
+
+/* ==========================================
+   15. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+    .page-title {
+        font-size: 24px;
+    }
+
+    .metric-value {
+        font-size: 23px;
+    }
+
+    .block-container {
+        padding: 1rem;
+    }
+
+    .metric-card {
+        padding: 15px;
+    }
+}
+
+/* Prediction page slider labels */
+[data-testid="stSlider"] label,
+[data-testid="stSlider"] label p {
+    color: #202431 !important;
+}

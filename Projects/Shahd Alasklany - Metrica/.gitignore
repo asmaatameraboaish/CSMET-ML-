@@ -1,0 +1,22 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.vscode/
+.DS_Store
+Thumbs.db
+# Backend cache
+backend/__pycache__/
+
+# Next.js
+metrica-web/node_modules/
+metrica-web/.next/
+metrica-web/out/
+
+# Environment variables
+metrica-web/.env*
+
+# Separate web application
+backend/
+metrica-web/
