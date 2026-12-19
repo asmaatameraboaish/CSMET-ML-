@@ -1,0 +1,81 @@
+{
+  "models_benchmark": [
+    {
+      "Model": "Random Forest",
+      "Test_Accuracy_Pct": 96.67,
+      "Precision_Macro_Pct": 96.97,
+      "Recall_Macro_Pct": 96.67,
+      "F1_Score_Macro_Pct": 96.66,
+      "ROC_AUC_OvR_Pct": 98.83,
+      "Log_Loss": 0.1746,
+      "CV_5Fold_Mean_Pct": 96.0,
+      "CV_5Fold_Std_Pct": 3.89,
+      "Train_Time_ms": 132.542,
+      "Inference_Time_ms_per_Sample": 0.5059
+    },
+    {
+      "Model": "Decision Tree",
+      "Test_Accuracy_Pct": 93.33,
+      "Precision_Macro_Pct": 93.33,
+      "Recall_Macro_Pct": 93.33,
+      "F1_Score_Macro_Pct": 93.33,
+      "ROC_AUC_OvR_Pct": 97.33,
+      "Log_Loss": 1.2246,
+      "CV_5Fold_Mean_Pct": 95.33,
+      "CV_5Fold_Std_Pct": 3.4,
+      "Train_Time_ms": 0.964,
+      "Inference_Time_ms_per_Sample": 0.0097
+    },
+    {
+      "Model": "K-Nearest Neighbors",
+      "Test_Accuracy_Pct": 93.33,
+      "Precision_Macro_Pct": 94.44,
+      "Recall_Macro_Pct": 93.33,
+      "F1_Score_Macro_Pct": 93.27,
+      "ROC_AUC_OvR_Pct": 99.33,
+      "Log_Loss": 0.1196,
+      "CV_5Fold_Mean_Pct": 97.33,
+      "CV_5Fold_Std_Pct": 2.49,
+      "Train_Time_ms": 0.789,
+      "Inference_Time_ms_per_Sample": 0.0647
+    },
+    {
+      "Model": "Logistic Regression",
+      "Test_Accuracy_Pct": 93.33,
+      "Precision_Macro_Pct": 93.33,
+      "Recall_Macro_Pct": 93.33,
+      "F1_Score_Macro_Pct": 93.33,
+      "ROC_AUC_OvR_Pct": 99.67,
+      "Log_Loss": 0.174,
+      "CV_5Fold_Mean_Pct": 95.33,
+      "CV_5Fold_Std_Pct": 4.52,
+      "Train_Time_ms": 9.636,
+      "Inference_Time_ms_per_Sample": 0.0138
+    },
+    {
+      "Model": "Gaussian Naive Bayes",
+      "Test_Accuracy_Pct": 96.67,
+      "Precision_Macro_Pct": 96.97,
+      "Recall_Macro_Pct": 96.67,
+      "F1_Score_Macro_Pct": 96.66,
+      "ROC_AUC_OvR_Pct": 99.0,
+      "Log_Loss": 0.142,
+      "CV_5Fold_Mean_Pct": 94.67,
+      "CV_5Fold_Std_Pct": 4.0,
+      "Train_Time_ms": 1.069,
+      "Inference_Time_ms_per_Sample": 0.0224
+    }
+  ],
+  "feature_importance_decision_tree": {
+    "Sepal Length (cm)": 0.006329113924050632,
+    "Sepal Width (cm)": 0.016877637130801683,
+    "Petal Length (cm)": 0.5656387804955426,
+    "Petal Width (cm)": 0.411154468449605
+  },
+  "feature_importance_random_forest": {
+    "Sepal Length (cm)": 0.11564461737699352,
+    "Sepal Width (cm)": 0.01075375794285005,
+    "Petal Length (cm)": 0.43774476618647223,
+    "Petal Width (cm)": 0.43585685849368433
+  }
+}
