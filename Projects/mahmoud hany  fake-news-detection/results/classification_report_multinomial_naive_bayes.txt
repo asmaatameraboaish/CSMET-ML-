@@ -1,0 +1,13 @@
+Model: Multinomial Naive Bayes
+Dataset: ISOT Fake and Real News (full)
+
+Accuracy: 0.9627
+
+              precision    recall  f1-score   support
+
+        real     0.9610    0.9608    0.9609      4283
+        fake     0.9642    0.9644    0.9643      4693
+
+    accuracy                         0.9627      8976
+   macro avg     0.9626    0.9626    0.9626      8976
+weighted avg     0.9627    0.9627    0.9627      8976
