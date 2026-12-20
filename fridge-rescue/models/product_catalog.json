@@ -1,0 +1,356 @@
+{
+  "bacon": {
+    "category": "meat_and_eggs",
+    "shelf_life": 5,
+    "unit_price": 2.84,
+    "records": 11499
+  },
+  "bag snacks": {
+    "category": "snack",
+    "shelf_life": 30,
+    "unit_price": 1.84,
+    "records": 67076
+  },
+  "baked bread/buns/rolls": {
+    "category": "grain",
+    "shelf_life": 60,
+    "unit_price": 1.46,
+    "records": 83127
+  },
+  "baked sweet goods": {
+    "category": "snack",
+    "shelf_life": 30,
+    "unit_price": 1.75,
+    "records": 27782
+  },
+  "baking mixes": {
+    "category": "grain",
+    "shelf_life": 60,
+    "unit_price": 1.29,
+    "records": 17888
+  },
+  "beef": {
+    "category": "meat_and_eggs",
+    "shelf_life": 5,
+    "unit_price": 4.76,
+    "records": 48651
+  },
+  "bread": {
+    "category": "grain",
+    "shelf_life": 60,
+    "unit_price": 1.73,
+    "records": 8759
+  },
+  "breakfast sausage/sandwiches": {
+    "category": "meat_and_eggs",
+    "shelf_life": 5,
+    "unit_price": 2.68,
+    "records": 12940
+  },
+  "candy - checklane": {
+    "category": "snack",
+    "shelf_life": 30,
+    "unit_price": 0.49,
+    "records": 35375
+  },
+  "candy - packaged": {
+    "category": "snack",
+    "shelf_life": 30,
+    "unit_price": 1.7,
+    "records": 34021
+  },
+  "canned juices": {
+    "category": "beverage",
+    "shelf_life": 30,
+    "unit_price": 2.1,
+    "records": 29074
+  },
+  "cheese": {
+    "category": "dairy",
+    "shelf_life": 7,
+    "unit_price": 1.97,
+    "records": 74821
+  },
+  "cheeses": {
+    "category": "dairy",
+    "shelf_life": 7,
+    "unit_price": 3.63,
+    "records": 13900
+  },
+  "chicken": {
+    "category": "meat_and_eggs",
+    "shelf_life": 5,
+    "unit_price": 3.62,
+    "records": 17725
+  },
+  "coffee": {
+    "category": "beverage",
+    "shelf_life": 30,
+    "unit_price": 4.25,
+    "records": 13672
+  },
+  "cold cereal": {
+    "category": "cereal",
+    "shelf_life": 180,
+    "unit_price": 2.7,
+    "records": 37798
+  },
+  "condiments/sauces": {
+    "category": "pantry",
+    "shelf_life": 90,
+    "unit_price": 1.67,
+    "records": 23482
+  },
+  "convenient brkfst/whlsm snacks": {
+    "category": "snack",
+    "shelf_life": 30,
+    "unit_price": 2.12,
+    "records": 22528
+  },
+  "cookies": {
+    "category": "snack",
+    "shelf_life": 30,
+    "unit_price": 2.71,
+    "records": 4785
+  },
+  "cookies/cones": {
+    "category": "snack",
+    "shelf_life": 30,
+    "unit_price": 2.14,
+    "records": 22648
+  },
+  "crackers/misc bkd fd": {
+    "category": "snack",
+    "shelf_life": 30,
+    "unit_price": 1.95,
+    "records": 29692
+  },
+  "deli meats": {
+    "category": "meat_and_eggs",
+    "shelf_life": 5,
+    "unit_price": 4.07,
+    "records": 25189
+  },
+  "dinner mxs:dry": {
+    "category": "prepared_food",
+    "shelf_life": 5,
+    "unit_price": 1.58,
+    "records": 19616
+  },
+  "dry bn/veg/potato/rice": {
+    "category": "grain",
+    "shelf_life": 60,
+    "unit_price": 1.34,
+    "records": 21193
+  },
+  "dry noodles/pasta": {
+    "category": "grain",
+    "shelf_life": 60,
+    "unit_price": 1.06,
+    "records": 17323
+  },
+  "eggs": {
+    "category": "meat_and_eggs",
+    "shelf_life": 5,
+    "unit_price": 1.17,
+    "records": 28395
+  },
+  "fluid milk products": {
+    "category": "dairy",
+    "shelf_life": 7,
+    "unit_price": 1.77,
+    "records": 85502
+  },
+  "frozen pizza": {
+    "category": "prepared_food",
+    "shelf_life": 5,
+    "unit_price": 2.17,
+    "records": 43294
+  },
+  "fruit - shelf stable": {
+    "category": "fruit",
+    "shelf_life": 10,
+    "unit_price": 1.32,
+    "records": 21516
+  },
+  "frzn breakfast foods": {
+    "category": "prepared_food",
+    "shelf_life": 5,
+    "unit_price": 1.95,
+    "records": 10588
+  },
+  "frzn fruits": {
+    "category": "fruit",
+    "shelf_life": 10,
+    "unit_price": 3.16,
+    "records": 1410
+  },
+  "frzn meat/meat dinners": {
+    "category": "meat_and_eggs",
+    "shelf_life": 5,
+    "unit_price": 2.02,
+    "records": 55991
+  },
+  "frzn vegetable/veg dsh": {
+    "category": "vegetable",
+    "shelf_life": 7,
+    "unit_price": 1.36,
+    "records": 22551
+  },
+  "grapes": {
+    "category": "fruit",
+    "shelf_life": 10,
+    "unit_price": 3.11,
+    "records": 10663
+  },
+  "hot cereal": {
+    "category": "cereal",
+    "shelf_life": 180,
+    "unit_price": 2.39,
+    "records": 6452
+  },
+  "ice cream/milk/sherbts": {
+    "category": "dairy",
+    "shelf_life": 7,
+    "unit_price": 2.69,
+    "records": 27809
+  },
+  "lunchmeat": {
+    "category": "meat_and_eggs",
+    "shelf_life": 5,
+    "unit_price": 2.01,
+    "records": 35109
+  },
+  "meat - shelf stable": {
+    "category": "meat_and_eggs",
+    "shelf_life": 5,
+    "unit_price": 1.24,
+    "records": 23410
+  },
+  "milk by-products": {
+    "category": "dairy",
+    "shelf_life": 7,
+    "unit_price": 1.57,
+    "records": 23008
+  },
+  "onions": {
+    "category": "vegetable",
+    "shelf_life": 7,
+    "unit_price": 1.26,
+    "records": 16802
+  },
+  "organics fruit & vegetables": {
+    "category": "vegetable",
+    "shelf_life": 7,
+    "unit_price": 2.41,
+    "records": 6433
+  },
+  "pasta sauce": {
+    "category": "pantry",
+    "shelf_life": 90,
+    "unit_price": 1.75,
+    "records": 15001
+  },
+  "pickle/relish/pkld veg": {
+    "category": "vegetable",
+    "shelf_life": 7,
+    "unit_price": 2.05,
+    "records": 7062
+  },
+  "pnt btr/jelly/jams": {
+    "category": "pantry",
+    "shelf_life": 90,
+    "unit_price": 2.26,
+    "records": 12956
+  },
+  "potatoes": {
+    "category": "vegetable",
+    "shelf_life": 7,
+    "unit_price": 2.37,
+    "records": 16181
+  },
+  "prepared food": {
+    "category": "prepared_food",
+    "shelf_life": 5,
+    "unit_price": 3.8,
+    "records": 4899
+  },
+  "refrgratd juices/drnks": {
+    "category": "beverage",
+    "shelf_life": 30,
+    "unit_price": 1.92,
+    "records": 31440
+  },
+  "sald drsng/sndwch sprd": {
+    "category": "pantry",
+    "shelf_life": 90,
+    "unit_price": 2.05,
+    "records": 21318
+  },
+  "seafood - frozen": {
+    "category": "meat_and_eggs",
+    "shelf_life": 5,
+    "unit_price": 5.38,
+    "records": 8848
+  },
+  "soft drinks": {
+    "category": "beverage",
+    "shelf_life": 30,
+    "unit_price": 2.04,
+    "records": 117216
+  },
+  "soup": {
+    "category": "prepared_food",
+    "shelf_life": 5,
+    "unit_price": 1.02,
+    "records": 46097
+  },
+  "spices & extracts": {
+    "category": "pantry",
+    "shelf_life": 90,
+    "unit_price": 2.0,
+    "records": 12941
+  },
+  "sugars/sweetners": {
+    "category": "pantry",
+    "shelf_life": 90,
+    "unit_price": 2.14,
+    "records": 11364
+  },
+  "tomatoes": {
+    "category": "vegetable",
+    "shelf_life": 7,
+    "unit_price": 2.53,
+    "records": 15766
+  },
+  "tropical fruit": {
+    "category": "fruit",
+    "shelf_life": 10,
+    "unit_price": 1.02,
+    "records": 34395
+  },
+  "vegetables - all others": {
+    "category": "vegetable",
+    "shelf_life": 7,
+    "unit_price": 1.3,
+    "records": 20228
+  },
+  "vegetables - shelf stable": {
+    "category": "vegetable",
+    "shelf_life": 7,
+    "unit_price": 0.74,
+    "records": 41586
+  },
+  "vegetables salad": {
+    "category": "vegetable",
+    "shelf_life": 7,
+    "unit_price": 1.13,
+    "records": 11351
+  },
+  "yogurt": {
+    "category": "dairy",
+    "shelf_life": 7,
+    "unit_price": 0.8,
+    "records": 44674
+  }
+}
