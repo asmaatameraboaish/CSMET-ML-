@@ -1,0 +1,224 @@
+/* Background Gradient */
+.stApp {
+    background: linear-gradient(135deg, #0f071f 0%, #1e0b36 50%, #2d124d 100%);
+    color: #f3e8ff;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background: rgba(20, 8, 38, 0.85);
+    border-right: 1px solid rgba(168, 85, 247, 0.25);
+}
+
+/* Header Styling */
+.hero-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #e9d5ff, #c084fc, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.2rem;
+}
+
+.hero-subtitle {
+    color: #d8b4fe;
+    font-size: 1.05rem;
+    margin-bottom: 1.8rem;
+}
+
+/* Card Containers */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(192, 132, 252, 0.25) !important;
+    border-radius: 18px !important;
+    padding: 1.4rem 1.6rem !important;
+    margin-bottom: 1.2rem !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.section-title {
+    color: #e9d5ff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(192, 132, 252, 0.2);
+    padding-bottom: 0.4rem;
+}
+
+/* Predict Button */
+div.stButton > button {
+    background: linear-gradient(90deg, #7e22ce, #a855f7);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    padding: 0.75rem 2rem;
+    width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+}
+
+div.stButton > button:hover {
+    background: linear-gradient(90deg, #9333ea, #c084fc);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(192, 132, 252, 0.6);
+    color: white;
+}
+
+/* Result Boxes */
+.result-canceled {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(153, 27, 27, 0.35));
+    border: 1.5px solid #f87171;
+    border-radius: 18px;
+    padding: 1.8rem;
+    text-align: center;
+}
+
+.result-safe {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 95, 70, 0.32));
+    border: 1.5px solid #34d399;
+    border-radius: 18px;
+    padding: 1.8rem;
+    text-align: center;
+}
+
+.result-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+}
+
+.prob-text {
+    font-size: 1.1rem;
+    color: #f3e8ff;
+    opacity: 0.92;
+}
+
+/* Input Labels */
+label {
+    color: #e9d5ff !important;
+    font-weight: 500 !important;
+}
+
+/* ===================================================================
+   Inputs (violet theme)
+   =================================================================== */
+
+/* Widget labels */
+[data-testid="stWidgetLabel"] p {
+    color: #e9d5ff !important;
+    font-weight: 500 !important;
+}
+
+/* The box of every input: number, select, date
+   (the BaseWeb selectors keep it working on older Streamlit versions) */
+[data-testid="stNumberInputContainer"]:not(:has([data-baseweb="input"])),
+[data-testid="stSelectbox"] [role="group"],
+[data-testid="stDateInputField"],
+[data-baseweb="input"],
+[data-baseweb="select"] > div {
+    background: rgba(88, 28, 135, 0.30) !important;
+    border: 1px solid rgba(192, 132, 252, 0.35) !important;
+    border-radius: 12px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-baseweb="base-input"] {
+    background: transparent !important;
+}
+
+/* Hover */
+[data-testid="stNumberInputContainer"]:not(:has([data-baseweb="input"])):hover,
+[data-testid="stSelectbox"] [role="group"]:hover,
+[data-testid="stDateInputField"]:hover,
+[data-baseweb="input"]:hover,
+[data-baseweb="select"] > div:hover {
+    border-color: rgba(192, 132, 252, 0.7) !important;
+}
+
+/* Focus */
+[data-testid="stNumberInputContainer"]:not(:has([data-baseweb="input"])):focus-within,
+[data-testid="stSelectbox"] [role="group"]:focus-within,
+[data-testid="stDateInputField"]:focus-within,
+[data-baseweb="input"]:focus-within,
+[data-baseweb="select"] > div:focus-within {
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25) !important;
+}
+
+/* Text inside the inputs */
+input,
+textarea {
+    color: #f3e8ff !important;
+    caret-color: #c084fc;
+}
+
+/* Number input: the - and + buttons */
+button[data-testid="stNumberInputStepDown"],
+button[data-testid="stNumberInputStepUp"] {
+    background: transparent !important;
+    color: #d8b4fe !important;
+    border: none !important;
+}
+
+button[data-testid="stNumberInputStepDown"]:hover:not(:disabled),
+button[data-testid="stNumberInputStepUp"]:hover:not(:disabled) {
+    background: rgba(168, 85, 247, 0.30) !important;
+    color: #ffffff !important;
+}
+
+/* Slider: thumb, filled track, value and min/max labels */
+[data-testid="stSlider"] div[data-rac][style*="position: absolute"] {
+    background-color: #a855f7 !important;
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.25) !important;
+}
+
+[data-testid="stSlider"] [data-rac][style*="position: relative"] > div:first-child {
+    filter: hue-rotate(-82deg) saturate(1.15);   /* red track -> violet */
+}
+
+[data-testid="stSliderThumbValue"] {
+    color: #d8b4fe !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stSliderTickBar"] {
+    color: #a98bd0 !important;
+}
+
+/* Select list and calendar popups */
+[data-testid="stSelectboxVirtualDropdown"],
+[data-testid="stDateInputCalendar"],
+[data-baseweb="popover"] [data-baseweb="menu"] {
+    background: #1e0b36 !important;
+    border: 1px solid rgba(192, 132, 252, 0.35) !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"] > div,
+[data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover > div,
+[data-baseweb="menu"] li:hover {
+    background: rgba(168, 85, 247, 0.30) !important;
+}
+
+[data-testid="stDateInputCalendar"] [data-selected="true"] {
+    background-color: #a855f7 !important;
+    color: #ffffff !important;
+}
+
+[data-testid="stDateInputCalendar"] [role="button"]:hover:not([data-disabled="true"]):not([data-selected="true"]) {
+    background-color: rgba(168, 85, 247, 0.25) !important;
+}
+
+/* Top bar */
+header[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+/* Date field: the segment being edited (year / month / day) */
+[data-testid="stDateInputField"] [role="spinbutton"]:focus {
+    background-color: #a855f7 !important;
+    color: #ffffff !important;
+}
