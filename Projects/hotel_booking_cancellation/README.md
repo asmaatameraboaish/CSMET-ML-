@@ -50,55 +50,36 @@ Test set of 7,257 bookings, positive class = `Canceled`:
 ## Project structure
 
 ```
-.
-├── .streamlit/
-│   └── config.toml                        # violet theme
+.       
 ├── assets/
 │   └── ui_preview.png
 ├── data/
-│   └── booking.csv                        # download from Kaggle (not included)
-├── model/                                 # created by the notebook
+│   └── booking.csv                       
+├── model/                                
 │   ├── best_booking_model.pkl
 │   ├── encoders.pkl
 │   ├── feature_columns.pkl
 │   └── scaler.pkl
-├── hotel_booking_cancellation.ipynb       # full analysis and model training
-├── main.py                                # app entry point
-├── model_utils.py                         # loading the model and predicting
-├── ui.py                                  # page components (form, result panel)
-├── style.css                              # custom styling
+│── config.toml  
+├── hotel_booking_cancellation.ipynb      
+├── main.py                                
+├── model_utils.py                         
+├── ui.py                                 
+├── style.css                             
 ├── requirements.txt
 └── README.md
 ```
 
-## How to run
-
-**1. Train the model (notebook)**
-
-```bash
-pip install numpy pandas seaborn matplotlib scikit-learn xgboost jupyter
-jupyter notebook hotel_booking_cancellation.ipynb
-```
-
-Run all cells. The last code cell saves four `.pkl` files into the `model/` folder (create the folder first if it does not exist).
-
-**2. Run the app**
-
-```bash
-pip install -r requirements.txt
-streamlit run main.py
-```
-
-Then open `http://localhost:8501`.
-
-
 ## Deploy
 
-The app can be deployed for free on [Streamlit Community Cloud](https://streamlit.io/cloud): push this repository to GitHub, connect it, and set the main file path to `main.py`. The model file is around 58 MB, so use [Git LFS](https://git-lfs.com/) if GitHub warns about its size.
+The app is deployed on Streamlit Community Cloud on 
+
+>[Hotel Booking Cancellation Prediction](https://booking-cancellations.streamlit.app/) 
+
 
 ## Tech stack
 
-Python, pandas, NumPy, scikit-learn, XGBoost, seaborn, matplotlib, Streamlit.
+Python, pandas, NumPy, scikit-learn, XGBoost, seaborn, matplotlib, FastAPI, Streamlit.
 
 ## Author
 
