@@ -1,0 +1,13 @@
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+scikit-surprise>=1.1.4
+joblib>=1.4
+matplotlib>=3.9
+streamlit>=1.39
+pytest>=8.3
+python-pptx>=1.0
+reportlab>=4.2
+requests>=2.32
+certifi>=2024.0
+
