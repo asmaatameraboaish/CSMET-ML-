@@ -1,0 +1,7 @@
+candidate_id,name,role_title,skills,experience_years,education,summary,relevant_for_data_analyst
+C01,Ahmed Hassan,Data Analyst,python sql power bi excel statistics tableau data cleaning pandas,2,B.Sc. Computer Science,"Data Analyst skilled in Python, SQL, Power BI dashboards, Excel modeling, and business root-cause analysis.",1
+C02,Sara Mansour,Senior BI & Data Analyst,sql power bi dax excel python visualization kpi reporting etl,4,B.Sc. Information Systems,"Experienced BI analyst building executive Power BI dashboards, SQL queries, ETL pipelines, and KPI reports.",1
+C03,Omar Khaled,Machine Learning Engineer,python scikit-learn pandas numpy sql nlp tensorflow machine learning,3,B.Sc. Artificial Intelligence,"ML Engineer working on NLP classification, predictive modeling, Python, scikit-learn, and SQL data pipelines.",1
+C04,Mona Adel,Frontend Web Developer,html css javascript react typescript tailwind figma git,2,B.Sc. Software Engineering,"Frontend developer crafting responsive React web applications, modern UI components, and interactive layouts.",0
+C05,Youssef Nabil,Graphic Designer,photoshop illustrator figma branding typography social media video editing,3,B.A. Applied Arts,"Creative designer focused on brand identity, social media visuals, packaging, and digital marketing assets.",0
+C06,Karim Tarek,Junior Data Analyst,excel sql python pandas statistics data visualization,1,B.Sc. Statistics,"Detail-oriented graduate specializing in Excel analytics, SQL querying, Python pandas, and statistical reporting.",1
