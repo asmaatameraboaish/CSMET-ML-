@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اكتشاف الرسائل المزعجة — Email Spam Detection ML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 data-i18n="appTitle">نظام اكتشاف الرسائل المزعجة الذكي</h1>
+          <p class="subtitle" data-i18n="appSubtitle">Email Spam Detection — Naive Bayes &amp; Logistic Regression + TF-IDF</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span id="activeBestBadge">Model Ready</span>
+        </div>
+        <button id="langToggleBtn" class="btn btn-outline btn-sm" type="button">English / AR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Summary KPI Strip -->
+  <section class="kpi-strip">
+    <div class="container kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiTotalEmails">إجمالي بيانات التدريب</span>
+        <strong class="kpi-value" id="kpiTotal">—</strong>
+        <span class="kpi-sub" id="kpiSplitInfo">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiBestAcc">أعلى دقة (Accuracy)</span>
+        <strong class="kpi-value accent-indigo" id="kpiAccuracy">—</strong>
+        <span class="kpi-sub" id="kpiBestModelName">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiBestF1">مقياس F1-Score</span>
+        <strong class="kpi-value accent-emerald" id="kpiF1">—</strong>
+        <span class="kpi-sub" id="kpiPrecisionRecall">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" data-i18n="kpiVocab">حجم قاموس الكلمات (TF-IDF)</span>
+        <strong class="kpi-value" id="kpiVocab">—</strong>
+        <span class="kpi-sub" data-i18n="kpiNgrams">Unigrams + Bigrams</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs-bar">
+    <div class="container tabs-inner" role="tablist">
+      <button class="tab-btn active" data-tab="classifierTab" type="button" data-i18n="tabClassifier">
+        فحص وتصنيف الرسائل
+      </button>
+      <button class="tab-btn" data-tab="metricsTab" type="button" data-i18n="tabMetrics">
+        مقاييس التقييم والمقارنة
+      </button>
+      <button class="tab-btn" data-tab="batchTab" type="button" data-i18n="tabBatch">
+        الفلترة الجماعية (Inbox)
+      </button>
+      <button class="tab-btn" data-tab="datasetTab" type="button" data-i18n="tabDataset">
+        البيانات وإعادة التدريب
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- TAB 1: LIVE EMAIL CLASSIFIER -->
+    <section id="classifierTab" class="tab-panel active">
+      <div class="two-col">
+        <!-- Input Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2 data-i18n="composeTitle">اختبر أي رسالة بريد إلكتروني</h2>
+            <span class="badge-neutral" data-i18n="bilingualBadge">يدعم العربية والإنجليزية</span>
+          </div>
+
+          <div class="sample-bar">
+            <span class="sample-label" data-i18n="trySample">أمثلة سريعة للتجربة:</span>
+            <div class="sample-chips">
+              <button type="button" class="chip chip-spam" data-sample="spam_ar">Spam عربي (جائزة وهمية)</button>
+              <button type="button" class="chip chip-ham" data-sample="ham_ar">Ham عربي (اجتماع عمل)</button>
+              <button type="button" class="chip chip-spam" data-sample="spam_en">Spam EN (Phishing)</button>
+              <button type="button" class="chip chip-ham" data-sample="ham_en">Ham EN (Project Sync)</button>
+            </div>
+          </div>
+
+          <form id="classifyForm" class="form-stack">
+            <div class="field-group">
+              <label for="emailSubject" data-i18n="subjectLabel">عنوان الرسالة (اختياري)</label>
+              <input
+                type="text"
+                id="emailSubject"
+                placeholder="مثال: تنبيه عاجل بخصوص حسابك / Meeting Notes"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="emailBody" data-i18n="bodyLabel">محتوى الرسالة</label>
+              <textarea
+                id="emailBody"
+                rows="6"
+                placeholder="اكتب أو الصق نص الرسالة هنا لتحليل الكلمات وتصنيفها إلى Spam أو Ham..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="field-group grow">
+                <label for="modelSelect" data-i18n="modelSelectLabel">الخوارزمية الأساسية للقرار</label>
+                <select id="modelSelect">
+                  <option value="logistic_regression">Logistic Regression (الانحدار اللوجستي)</option>
+                  <option value="naive_bayes">Multinomial Naive Bayes (نايف بايز)</option>
+                </select>
+              </div>
+
+              <div class="btn-group-end">
+                <button type="button" id="clearBtn" class="btn btn-outline" data-i18n="clearBtn">مسح</button>
+                <button type="submit" id="classifyBtn" class="btn btn-primary" data-i18n="classifyBtn">
+                  تصنيف الرسالة الآن
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Result & Explainability Card -->
+        <div class="card" id="resultCard">
+          <div id="emptyResultState" class="empty-state">
+            <div class="empty-icon">✉️</div>
+            <h3 data-i18n="readyToScanTitle">جاهز لتحليل الرسائل</h3>
+            <p data-i18n="readyToScanDesc">
+              اختر أحد الأمثلة السريعة أو الصق نص رسالة لعرض التصنيف ونسبة الاحتمال، خطوات تجهيز النص، والكلمات المؤثرة في القرار.
+            </p>
+          </div>
+
+          <div id="predictionOutput" class="hidden">
+            <div id="verdictBanner" class="verdict-banner">
+              <div>
+                <span class="verdict-tag" id="verdictTag">SPAM</span>
+                <h2 id="verdictTitle">—</h2>
+                <p id="verdictSub">—</p>
+              </div>
+              <div class="confidence-ring">
+                <span id="confidenceVal">0%</span>
+                <small data-i18n="confidenceLabel">درجة الثقة</small>
+              </div>
+            </div>
+
+            <!-- Spam vs Ham Probability Meter -->
+            <div class="prob-section">
+              <div class="prob-labels">
+                <span class="spam-txt"><strong id="spamProbLabel">0%</strong> Spam (مزعجة)</span>
+                <span class="ham-txt"><strong id="hamProbLabel">0%</strong> Ham (طبيعية)</span>
+              </div>
+              <div class="prob-track">
+                <div id="spamProbBar" class="prob-fill-spam" style="width: 50%"></div>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Both Models Check -->
+            <div class="mini-compare">
+              <div class="mini-model-box" id="miniLR">
+                <span class="mini-model-title">Logistic Regression</span>
+                <strong class="mini-model-verdict" id="miniLRVerdict">—</strong>
+                <small id="miniLRProb">—</small>
+              </div>
+              <div class="mini-model-box" id="miniNB">
+                <span class="mini-model-title">Naive Bayes</span>
+                <strong class="mini-model-verdict" id="miniNBVerdict">—</strong>
+                <small id="miniNBProb">—</small>
+              </div>
+            </div>
+
+            <!-- Influential Words -->
+            <div class="sub-panel">
+              <h3 data-i18n="influentialWordsTitle">الكلمات الأكثر تأثيراً في قرار النموذج</h3>
+              <div id="contributorsList" class="token-badges"></div>
+            </div>
+
+            <!-- Preprocessing Pipeline Inspector -->
+            <div class="sub-panel">
+              <h3 data-i18n="preprocessingTitle">تجهيز النصوص قبل التصنيف (Text Preprocessing)</h3>
+              <div class="signal-pills" id="signalPills"></div>
+              <div class="cleaned-preview-box">
+                <span class="cleaned-label" data-i18n="cleanedTokensLabel">النص بعد التنظيف وإزالة كلمات التوقف:</span>
+                <code id="cleanedTextOutput">—</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent History Log -->
+      <div class="card mt-lg">
+        <div class="card-header">
+          <h3 data-i18n="historyTitle">سجل الفحوصات الأخيرة في هذه الجلسة</h3>
+          <button id="clearHistoryBtn" class="btn btn-outline btn-sm" type="button" data-i18n="clearHistory">مسح السجل</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="colMessage">الرسالة</th>
+                <th data-i18n="colPrediction">التصنيف</th>
+                <th>Spam %</th>
+                <th>Naive Bayes</th>
+                <th>Logistic Regression</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="5" class="muted-center" data-i18n="noHistoryYet">لم يتم فحص أي رسائل بعد.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVALUATION METRICS & MODEL COMPARISON -->
+    <section id="metricsTab" class="tab-panel">
+      <div class="section-intro">
+        <h2 data-i18n="metricsHeading">مقارنة أداء الخوارزميات ومقاييس التقييم</h2>
+        <p data-i18n="metricsSubheading">
+          تقييم شامل على مجموعة الاختبار المعزولة (Stratified Test Split) باستخدام مقاييس Accuracy, Precision, Recall, F1-score ومصفوفة الالتباس.
+        </p>
+      </div>
+
+      <div class="two-col" id="modelsComparisonGrid">
+        <!-- Populated dynamically via JS for Naive Bayes and Logistic Regression -->
+      </div>
+
+      <!-- Top Learned Keywords -->
+      <div class="two-col mt-lg">
+        <div class="card">
+          <div class="card-header">
+            <h3 data-i18n="topSpamWordsTitle">أقوى الكلمات الدالة على الرسائل المزعجة (Spam Indicators)</h3>
+          </div>
+          <div id="globalSpamWords" class="keyword-bars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 data-i18n="topHamWordsTitle">أقوى الكلمات الدالة على الرسائل الطبيعية (Ham Indicators)</h3>
+          </div>
+          <div id="globalHamWords" class="keyword-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BATCH INBOX FILTER -->
+    <section id="batchTab" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="batchTitle">فلترة صندوق الوارد الجماعية (Batch Spam Filter)</h2>
+            <p class="muted" data-i18n="batchSubtitle">أدخل عدة رسائل (رسالة واحدة في كل سطر) لتصنيفها دفعة واحدة وعزل الرسائل غير المرغوب فيها.</p>
+          </div>
+          <button type="button" id="fillBatchSampleBtn" class="btn btn-outline btn-sm" data-i18n="loadBatchSample">
+            تعبئة 6 رسائل تجريبية
+          </button>
+        </div>
+
+        <textarea
+          id="batchInput"
+          rows="7"
+          placeholder="الرسالة الأولى...&#10;الرسالة الثانية...&#10;الرسالة الثالثة..."
+        ></textarea>
+
+        <div class="form-row mt-md">
+          <div class="batch-stats" id="batchSummaryBadges"></div>
+          <button type="button" id="runBatchBtn" class="btn btn-primary" data-i18n="runBatchBtn">
+            تشغيل الفلتر الجماعي
+          </button>
+        </div>
+
+        <div class="table-wrap mt-md">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-i18n="colMessage">نص الرسالة</th>
+                <th data-i18n="colPrediction">القرار</th>
+                <th>Spam %</th>
+                <th>NB / LR</th>
+              </tr>
+            </thead>
+            <tbody id="batchTableBody">
+              <tr>
+                <td colspan="5" class="muted-center" data-i18n="batchEmpty">أدخل رسائل واضغط على تشغيل الفلتر الجماعي.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DATASET EXPLORER & RETRAINING -->
+    <section id="datasetTab" class="tab-panel">
+      <div class="two-col">
+        <!-- Retrain & Hyperparameters -->
+        <div class="card">
+          <div class="card-header">
+            <h2 data-i18n="retrainTitle">إعدادات التدريب وضبط المعاملات</h2>
+          </div>
+
+          <form id="retrainForm" class="form-stack">
+            <div class="field-group">
+              <label for="splitRange">
+                <span data-i18n="testSplitLabel">نسبة بيانات الاختبار (Test Split):</span>
+                <strong id="splitValLabel">20%</strong>
+              </label>
+              <input type="range" id="splitRange" min="10" max="40" step="5" value="20" />
+            </div>
+
+            <div class="field-group">
+              <label for="alphaInput">Naive Bayes Smoothing (alpha)</label>
+              <input type="number" id="alphaInput" step="0.1" min="0.05" max="5" value="0.5" />
+            </div>
+
+            <div class="field-group">
+              <label for="lrCInput">Logistic Regression Regularization (C)</label>
+              <input type="number" id="lrCInput" step="0.25" min="0.1" max="10" value="2.0" />
+            </div>
+
+            <div class="btn-group-end">
+              <button type="button" id="resetDatasetBtn" class="btn btn-outline" data-i18n="resetDefaultBtn">
+                استعادة البيانات الافتراضية
+              </button>
+              <button type="submit" id="retrainBtn" class="btn btn-primary" data-i18n="retrainNowBtn">
+                إعادة تدريب النموذجين
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Upload Custom CSV -->
+        <div class="card">
+          <div class="card-header">
+            <h2 data-i18n="uploadCsvTitle">رفع مجموعة بيانات خارجية (CSV)</h2>
+          </div>
+          <p class="muted" data-i18n="uploadCsvDesc">
+            يمكنك رفع أي ملف CSV مخصص (مثل Kaggle SMS Spam Collection بصيغة <code>v1,v2</code> أو أي ملف يحتوي على عمودي <code>label,text</code>) لإعادة تدريب النموذجين وتقييمهما فوراً.
+          </p>
+
+          <form id="uploadCsvForm" class="upload-box mt-md">
+            <input type="file" id="csvFileInput" accept=".csv" required />
+            <button type="submit" id="uploadCsvBtn" class="btn btn-primary" data-i18n="uploadAndTrainBtn">
+              رفع الملف والتدريب
+            </button>
+          </form>
+          <div id="uploadStatusMsg" class="status-note"></div>
+
+          <div class="dist-summary mt-md">
+            <div class="dist-row">
+              <span>Ham (طبيعية): <strong id="distHamCount">—</strong></span>
+              <span>Spam (مزعجة): <strong id="distSpamCount">—</strong></span>
+            </div>
+            <div class="prob-track">
+              <div id="distSpamBar" class="prob-fill-spam" style="width: 42%"></div>
+            </div>
+            <small class="muted" id="activeDatasetNameLabel">—</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dataset Browser Table -->
+      <div class="card mt-lg">
+        <div class="card-header wrap-gap">
+          <h3 data-i18n="datasetExplorerTitle">مستكشف رسائل التدريب</h3>
+          <div class="filter-controls">
+            <select id="filterLabelSelect">
+              <option value="all">كل الفئات (Spam &amp; Ham)</option>
+              <option value="spam">Spam فقط</option>
+              <option value="ham">Ham فقط</option>
+            </select>
+            <select id="filterLangSelect">
+              <option value="all">كل اللغات</option>
+              <option value="ar">العربية</option>
+              <option value="en">الإنجليزية</option>
+            </select>
+            <input type="search" id="datasetSearchInput" placeholder="ابحث في النصوص..." />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-i18n="colCategory">الفئة</th>
+                <th data-i18n="colLang">اللغة</th>
+                <th data-i18n="colMessage">نص الرسالة</th>
+                <th data-i18n="colAction">تجربة</th>
+              </tr>
+            </thead>
+            <tbody id="datasetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Email Spam Detection ML Project — Naive Bayes &amp; Logistic Regression</span>
+      <span>Accuracy • Precision • Recall • F1-Score</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
