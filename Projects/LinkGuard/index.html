@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkGuard</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #e8f1f0; color: #10302e; }
+  header { background: #0f4c48; color: #fff; padding: 32px 20px 72px; text-align: center; }
+  h1 { margin: 0 0 6px; }
+  main { max-width: 640px; margin: -44px auto 40px; padding: 0 16px; }
+  .box { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  .row { display: flex; gap: 8px; }
+  input { flex: 1; min-width: 0; padding: 12px; font-size: 16px; border: 2px solid #b9d3d0; border-radius: 6px; }
+  button { padding: 12px 18px; border: 0; border-radius: 6px; background: #f2b134; color: #10302e; font-weight: 700; cursor: pointer; }
+  #result { border-left: 10px solid #999; }
+  #result.safe { border-color: #1f8a5b; }
+  #result.bad { border-color: #c8372d; }
+  .track { height: 10px; background: #e3eceb; border-radius: 5px; overflow: hidden; }
+  #bar { height: 100%; width: 0; background: #0f4c48; transition: width .5s; }
+  li { margin: 4px 0; }
+  .chips, .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .chips button { background: #e3eceb; font-weight: 400; }
+  .stats div { flex: 1; text-align: center; background: #fff; border-radius: 10px; padding: 12px; margin-bottom: 16px; }
+  .stats b { display: block; font-size: 28px; }
+  .m { display: grid; grid-template-columns: 150px 1fr 48px; gap: 8px; align-items: center; margin: 8px 0; font-size: 14px; }
+  .m i { height: 10px; background: #0f4c48; border-radius: 5px; }
+  #history li { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LinkGuard</h1>
+  <div>Check a link before you open it</div>
+</header>
+<main>
+  <div class="box">
+    <div class="row">
+      <input id="url" placeholder="Paste a link here">
+      <button id="go">Check link</button>
+    </div>
+    <div class="chips">
+      <button data-u="google.com">google.com</button>
+      <button data-u="wikipedia.org">wikipedia.org</button>
+      <button data-u="secure-login-verify-account.xyz">Suspicious example</button>
+    </div>
+  </div>
+  <div class="box" id="result" hidden>
+    <h2 id="verdict"></h2>
+    <p id="conf"></p>
+    <div class="track"><div id="bar"></div></div>
+    <h3>About this link</h3>
+    <ul id="notes"></ul>
+  </div>
+  <div class="stats">
+    <div><b id="total">0</b>Checked</div>
+    <div><b id="safe">0</b>Safe</div>
+    <div><b id="bad">0</b>Phishing</div>
+  </div>
+  <div class="box">
+    <h3>Session history</h3>
+    <ul id="history"></ul>
+  </div>
+  <div class="box">
+    <h3>Model comparison (test accuracy)</h3>
+    <div id="models"></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function li(list, text, first) {
+  const el = document.createElement("li");
+  el.textContent = text;
+  first ? list.prepend(el) : list.append(el);
+}
+async function check() {
+  const url = $("url").value.trim();
+  if (!url) return;
+  let data;
+  try {
+    const res = await fetch("/predict", { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url }) });
+    if (!res.ok) throw new Error();
+    data = await res.json();
+  } catch { data = { error: "Server error. Check the VS Code terminal." }; }
+  $("result").hidden = false;
+  $("notes").replaceChildren();
+  if (data.error) {
+    $("result").className = "box";
+    $("verdict").textContent = data.error;
+    $("conf").textContent = "";
+    $("bar").style.width = "0";
+    return;
+  }
+  const label = data.phishing ? "Likely phishing" : "Likely safe";
+  $("result").className = "box " + (data.phishing ? "bad" : "safe");
+  $("verdict").textContent = label;
+  $("conf").textContent = "Confidence: " + data.confidence + "%";
+  $("bar").style.width = data.confidence + "%";
+  for (const id of ["total", data.phishing ? "bad" : "safe"]) $(id).textContent = +$(id).textContent + 1;
+  data.notes.forEach(n => li($("notes"), n));
+  li($("history"), label + " (" + data.confidence + "%): " + data.host, true);
+}
+$("go").onclick = check;
+document.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { $("url").value = b.dataset.u; check(); });
+[["SVM (selected)", 88], ["Logistic Regression", 87.9], ["Complement NB", 86], ["Multinomial NB", 85.7], ["SGD", 84.8]].forEach(([n, v]) =>
+  $("models").insertAdjacentHTML("beforeend", `<div class="m"><span>${n}</span><i style="width:${v}%"></i><span>${v}%</span></div>`));
+$("url").onkeydown = e => { if (e.key === "Enter") check(); };
+</script>
+</body>
+</html>
