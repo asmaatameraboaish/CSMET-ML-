@@ -1,0 +1,43 @@
+{
+  "model_name": "Logistic Regression",
+  "dataset": "ISOT Fake and Real News (full)",
+  "rows_used": 44878,
+  "train_rows": 35902,
+  "test_rows": 8976,
+  "n_features": 50000,
+  "trained_at": "2026-12-20 16:35 UTC",
+  "labels": {
+    "0": "real",
+    "1": "fake"
+  },
+  "metrics": {
+    "accuracy": 0.9937611408199644,
+    "precision": 0.9965731420004283,
+    "recall": 0.9914766673769444,
+    "f1": 0.9940183721427045
+  },
+  "all_models": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.9937611408199644,
+      "precision": 0.9965731420004283,
+      "recall": 0.9914766673769444,
+      "f1": 0.9940183721427045
+    },
+    {
+      "model": "Multinomial Naive Bayes",
+      "accuracy": 0.9626782531194296,
+      "precision": 0.9642096293140179,
+      "recall": 0.9644150862987428,
+      "f1": 0.9643123468626824
+    }
+  ],
+  "leakage_experiment": {
+    "n_rows": 8000,
+    "accuracy_with_markers": 0.984375,
+    "accuracy_without_markers": 0.974375,
+    "f1_with_markers": 0.9843652282676673,
+    "f1_without_markers": 0.974422956955708,
+    "accuracy_drop": 0.010000000000000009
+  }
+}

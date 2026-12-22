@@ -1,0 +1,13 @@
+Model: Logistic Regression
+Dataset: ISOT Fake and Real News (full)
+
+Accuracy: 0.9938
+
+              precision    recall  f1-score   support
+
+        real     0.9907    0.9963    0.9935      4283
+        fake     0.9966    0.9915    0.9940      4693
+
+    accuracy                         0.9938      8976
+   macro avg     0.9936    0.9939    0.9937      8976
+weighted avg     0.9938    0.9938    0.9938      8976

@@ -1,0 +1,9 @@
+# Tested with Python 3.10.12 on Linux.
+# Install with:  pip install -r requirements.txt
+joblib==1.6.0
+matplotlib==3.10.9
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.15.3
+streamlit==1.65.0
