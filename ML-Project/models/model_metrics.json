@@ -1,0 +1,108 @@
+{
+  "dataset": {
+    "path": "E:\\ML_Project\\IMDB Dataset.csv",
+    "rows_after_cleaning": 49582,
+    "text_column": "review",
+    "label_column": "sentiment"
+  },
+  "total_reviews": 49582,
+  "positive_reviews": 24884,
+  "negative_reviews": 24698,
+  "train_size": 39665,
+  "test_size": 9917,
+  "random_state": 42,
+  "test_size_fraction": 0.2,
+  "models": {
+    "naive_bayes": {
+      "accuracy": 0.8833316527175558,
+      "precision": 0.8783676703645008,
+      "recall": 0.8908981314044605,
+      "f1": 0.8845885286783043,
+      "confusion_matrix": [
+        [
+          4326,
+          614
+        ],
+        [
+          543,
+          4434
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8884781269254467,
+          "recall": 0.8757085020242915,
+          "f1-score": 0.8820470996024059,
+          "support": 4940.0
+        },
+        "positive": {
+          "precision": 0.8783676703645008,
+          "recall": 0.8908981314044605,
+          "f1-score": 0.8845885286783043,
+          "support": 4977.0
+        },
+        "accuracy": 0.8833316527175558,
+        "macro avg": {
+          "precision": 0.8834228986449737,
+          "recall": 0.883303316714376,
+          "f1-score": 0.883317814140355,
+          "support": 9917.0
+        },
+        "weighted avg": {
+          "precision": 0.8834040377549487,
+          "recall": 0.8833316527175558,
+          "f1-score": 0.8833225551343961,
+          "support": 9917.0
+        }
+      }
+    },
+    "logistic_regression": {
+      "accuracy": 0.9143894322879903,
+      "precision": 0.9069400630914827,
+      "recall": 0.9242515571629496,
+      "f1": 0.9155139814906956,
+      "confusion_matrix": [
+        [
+          4468,
+          472
+        ],
+        [
+          377,
+          4600
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.92218782249742,
+          "recall": 0.9044534412955466,
+          "f1-score": 0.9132345426673479,
+          "support": 4940.0
+        },
+        "positive": {
+          "precision": 0.9069400630914827,
+          "recall": 0.9242515571629496,
+          "f1-score": 0.9155139814906956,
+          "support": 4977.0
+        },
+        "accuracy": 0.9143894322879903,
+        "macro avg": {
+          "precision": 0.9145639427944514,
+          "recall": 0.9143524992292481,
+          "f1-score": 0.9143742620790218,
+          "support": 9917.0
+        },
+        "weighted avg": {
+          "precision": 0.9145354983506672,
+          "recall": 0.9143894322879903,
+          "f1-score": 0.9143785143345659,
+          "support": 9917.0
+        }
+      }
+    }
+  },
+  "best_model": "logistic_regression",
+  "label_order": [
+    "negative",
+    "positive"
+  ]
+}

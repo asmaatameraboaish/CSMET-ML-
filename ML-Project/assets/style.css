@@ -1,0 +1,39 @@
+:root { --navy:#123B36; --ink:#123B36; --muted:#3E8E7E; --accent:#3E8E7E; --paper:#E4EEEA; --soft:#A9CDB8; }
+.stApp { background:var(--paper); color:var(--ink); }
+[data-testid="stAppViewContainer"], [data-testid="stHeader"] { background:#E4EEEA; }
+[data-testid="stAppViewContainer"] *, [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p, [data-testid="stCaptionContainer"], [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *, label, legend { color:#123B36; }
+[data-testid="stCaptionContainer"] { color:#3E8E7E !important; }
+[data-testid="stSidebar"] { background:linear-gradient(180deg,#123B36,#3E8E7E); }
+[data-testid="stSidebar"] * { color:#E4EEEA !important; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label { padding:8px 10px; border-radius:8px; }
+.brand-mark { font-size:24px; font-weight:800; padding:14px 0 0; color:#E4EEEA; }
+.brand-mark span { margin-left:6px; letter-spacing:-.5px; }
+.eyebrow { color:#3E8E7E; font-size:11px; font-weight:800; letter-spacing:2px; margin:4px 0 8px; }
+h1, [data-testid="stMarkdownContainer"] h1 { color:#123B36 !important; font-weight:780 !important; letter-spacing:-1.4px; }
+h2,h3, [data-testid="stMarkdownContainer"] h2, [data-testid="stMarkdownContainer"] h3 { color:#123B36 !important; letter-spacing:-.35px; }
+.metric-card,.step-card,.result-card { background:#E4EEEA; border:1px solid #A9CDB8; border-radius:16px; padding:20px; box-shadow:0 5px 18px rgba(18,59,54,.10); min-height:132px; }
+.metric-label { color:#3E8E7E; font-size:10px; font-weight:800; letter-spacing:1.35px; }
+.metric-value { color:#123B36; font-size:27px; font-weight:800; padding:9px 0 4px; }
+.metric-note { color:#3E8E7E; font-size:12px; }
+.step-card { min-height:155px; padding:17px; }
+.step-card small { color:#3E8E7E; font-weight:800; letter-spacing:1px; }
+.step-card h4 { color:#123B36; margin:10px 0 7px; }
+.step-card p { color:#3E8E7E; font-size:12px; line-height:1.5; }
+.result-card { margin:18px 0 12px; min-height:auto; }
+[data-testid="stMetric"] { background:#E4EEEA; border:1px solid #A9CDB8; border-radius:14px; padding:15px; box-shadow:0 4px 14px rgba(18,59,54,.08); }
+[data-testid="stPlotlyChart"], [data-testid="stDataFrame"] { background:#E4EEEA; border-radius:14px; }
+.stButton button, [data-testid="stFormSubmitButton"] button { background:#A9CDB8 !important; border:1px solid #3E8E7E !important; border-radius:9px !important; font-weight:700 !important; color:#123B36 !important; }
+.stButton button[kind="primary"], [data-testid="stFormSubmitButton"] button { background:#3E8E7E !important; border-color:#3E8E7E !important; color:#E4EEEA !important; }
+button p { color:inherit !important; }
+input, textarea, [data-baseweb="input"] input, [data-baseweb="textarea"] textarea { background:#E4EEEA !important; color:#123B36 !important; caret-color:#3E8E7E !important; -webkit-text-fill-color:#123B36 !important; border-color:#3E8E7E !important; }
+input::placeholder, textarea::placeholder { color:#3E8E7E !important; opacity:1 !important; -webkit-text-fill-color:#3E8E7E !important; }
+[data-baseweb="select"] > div { background:#E4EEEA !important; color:#123B36 !important; border-color:#3E8E7E !important; }
+[data-baseweb="select"] *, [role="option"], [role="listbox"] { color:#123B36 !important; }
+[data-baseweb="popover"] ul, [data-baseweb="menu"] { background:#E4EEEA !important; }
+[data-testid="stExpander"] details { background:#E4EEEA; border:1px solid #A9CDB8; border-radius:12px; }
+[data-testid="stExpander"] summary { background:#A9CDB8 !important; color:#123B36 !important; border-radius:10px; }
+[data-testid="stExpander"] summary *, [data-testid="stExpander"] details p { color:#123B36 !important; }
+[data-testid="stDataFrame"] *, [data-testid="stTable"] * { color:#123B36 !important; }
+[data-testid="stMetric"] label, [data-testid="stMetricLabel"] *, [data-testid="stMetricValue"] *, [data-testid="stMetricDelta"] * { color:#123B36 !important; }
+.stProgress > div > div { background:#3E8E7E; }
+@media (max-width: 700px) { .metric-card { padding:14px; min-height:118px; } h1 { font-size:2rem !important; } }
