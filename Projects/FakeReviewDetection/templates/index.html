@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fake Review Detection</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#182235}
+    .wrap{max-width:850px;margin:40px auto;padding:20px}
+    .hero{background:#163a63;color:white;padding:28px;border-radius:18px 18px 0 0}
+    .hero h1{margin:0 0 8px;font-size:28px}.hero p{margin:0;color:#dce8f6;line-height:1.5}
+    form,.output{background:white;padding:25px;border:1px solid #e0e7f0}
+    label{display:block;font-weight:600;margin:12px 0 6px}
+    textarea,input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+    textarea{min-height:115px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+    button{margin-top:20px;background:#1769aa;color:white;border:0;padding:13px 18px;border-radius:9px;font-weight:700;cursor:pointer}
+    .result{padding:16px;border-radius:10px;background:#eaf5ff;margin-bottom:10px}.error{color:#a11b1b;background:#fff0f0;padding:12px}
+    .note{font-size:13px;color:#596579;line-height:1.5}.footer{padding:15px;background:#fff;border-radius:0 0 18px 18px;color:#596579;font-size:13px}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}.wrap{margin:10px auto;padding:10px}}
+  </style>
+</head>
+<body><div class="wrap">
+  <header class="hero"><h1>Fake Review Detection</h1><p>Analyze review text and available user/product signals.</p></header>
+  <form method="post">
+    <label for="review_text">Review text</label>
+    <textarea id="review_text" name="review_text" placeholder="Enter the review to analyze..." required>{{ request.form.get('review_text','') }}</textarea>
+    <div class="grid">
+      <div><label>Rating (1–5)</label><input type="number" name="rating" min="1" max="5" step="1" value="{{ request.form.get('rating','5') }}"></div>
+      <div><label>User's review count</label><input type="number" name="user_review_count" min="0" value="{{ request.form.get('user_review_count','1') }}"></div>
+      <div><label>Account age (days)</label><input type="number" name="account_age_days" min="0" value="{{ request.form.get('account_age_days','30') }}"></div>
+      <div><label>Reviews for this product</label><input type="number" name="product_review_count" min="0" value="{{ request.form.get('product_review_count','1') }}"></div>
+      <div><label>Hour posted (0–23)</label><input type="number" name="review_hour" min="0" max="23" value="{{ request.form.get('review_hour','12') }}"></div>
+    </div>
+    <button type="submit">Analyze Review</button>
+  </form>
+  {% if error %}<div class="output error">{{ error }}</div>{% endif %}
+  {% if result %}<section class="output"><div class="result"><h2>{{ result.label }}</h2><p>Model confidence: {{ result.confidence }}%</p></div><p class="note">{{ result.note }}</p></section>{% endif %}
+  <div class="footer">Educational prototype. A prediction is a model estimate, not proof that a review is fraudulent.</div>
+</div></body></html>
