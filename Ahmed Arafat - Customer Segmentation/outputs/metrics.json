@@ -1,0 +1,42 @@
+{
+  "optimal_k": 5,
+  "total_customers": 200,
+  "silhouette_score": 0.5547,
+  "inertia": 65.57,
+  "cluster_to_segment": {
+    "2": "VIP / Target Customers",
+    "3": "Careful / Frugal Spenders",
+    "0": "Impulsive / Trend-Seekers",
+    "4": "Budget-Conscious",
+    "1": "Balanced / Standard"
+  },
+  "segment_counts": {
+    "Impulsive / Trend-Seekers": 22,
+    "Balanced / Standard": 81,
+    "VIP / Target Customers": 39,
+    "Careful / Frugal Spenders": 35,
+    "Budget-Conscious": 23
+  },
+  "cluster_centers": {
+    "Impulsive / Trend-Seekers": {
+      "annual_income_k": 25.7,
+      "spending_score": 79.4
+    },
+    "Balanced / Standard": {
+      "annual_income_k": 55.3,
+      "spending_score": 49.5
+    },
+    "VIP / Target Customers": {
+      "annual_income_k": 86.5,
+      "spending_score": 82.1
+    },
+    "Careful / Frugal Spenders": {
+      "annual_income_k": 88.2,
+      "spending_score": 17.1
+    },
+    "Budget-Conscious": {
+      "annual_income_k": 26.3,
+      "spending_score": 20.9
+    }
+  }
+}
