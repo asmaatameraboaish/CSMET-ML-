@@ -1,0 +1,181 @@
+# ==============================
+# Machine Learning Project
+# Breast Cancer Dataset
+# PCA + Logistic Regression
+# ==============================
+
+import numpy as np
+import pandas as pd
+
+import matplotlib.pyplot as plt
+
+import seaborn as sns
+
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+from sklearn.metrics import confusion_matrix
+
+
+
+# 2) Load Dataset
+
+
+data = load_breast_cancer()
+
+X = data.data
+y = data.target
+
+df = pd.DataFrame(X, columns=data.feature_names)
+df['target'] = y
+
+df.head()
+
+# 4) Data Cleaning & Pre-processing
+
+print("\nMissing values:")
+print(df.isnull().sum())
+
+# 5) Data Visualization
+# (Bar Chart + Pie Chart ONLY)
+
+
+target_column = 'target'
+mean_features = [
+    'mean radius',
+    'mean texture',
+    'mean perimeter',
+    'mean area',
+    'mean smoothness',
+    'mean compactness',
+    'mean concavity',
+    'mean concave points',
+    'mean symmetry',
+    'mean fractal dimension'
+]
+
+
+# Bar Chart
+for feature in mean_features:
+    plt.figure(figsize=(8,4))
+    df.groupby(target_column)[feature].mean().plot(kind='bar')
+
+    plt.title(f'Average {feature} per Class')
+    plt.xlabel('Target (0 = Malignant, 1 = Benign)')
+    plt.ylabel(feature)
+
+    plt.tight_layout()
+    plt.show()
+# Pie Chart
+plt.figure(figsize=(6,6))
+df[target_column].value_counts().plot(kind='pie', autopct='%1.1f%%')
+plt.title('Class Distribution')
+plt.ylabel('')
+plt.show()
+
+
+# 6) Train / Test Split
+
+X = df.drop('target', axis=1)
+y = df['target']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 7) Scaling (Pre-processing before PCA)
+
+scaler = StandardScaler()
+
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+
+# 8) PCA (Noise Reduction)
+pca = PCA(n_components=2)
+
+X_train_pca = pca.fit_transform(X_train_scaled)
+X_test_pca = pca.transform(X_test_scaled)
+
+# 9) Logistic Regression Model
+
+model = LogisticRegression()
+model.fit(X_train_pca, y_train)
+
+
+# 10) Prediction & Accuracy
+y_pred = model.predict(X_test_pca)
+
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred)
+recall = recall_score(y_test, y_pred)
+f1 = f1_score(y_test, y_pred)
+print("Accuracy:", accuracy)
+print("Precision:", precision)
+print("Recall:", recall)
+print("F1-score:", f1)
+
+
+cm = confusion_matrix(y_test, y_pred)
+
+plt.figure(figsize=(5,4))
+sns.heatmap(
+    cm,
+    annot=True,
+    fmt='d',
+    cmap='Blues',
+    xticklabels=['Benign', 'Malignant'],
+    yticklabels=['Benign', 'Malignant']
+)
+
+plt.xlabel('Predicted Label')
+plt.ylabel('Actual Label')
+plt.title('Confusion Matrix')
+plt.tight_layout()
+plt.show()
+
+%%capture
+!pip install gradio
+
+
+import gradio as gr
+import numpy as np
+
+def predict_cancer(pc1, pc2):
+    # تحضير المدخلات كمنظومة ثنائية الأبعاد للنموذج
+    input_data = np.array([[pc1, pc2]])
+
+    # الحصول على التنبؤ والاحتمالات
+    prediction = model.predict(input_data)[0]
+    probabilities = model.predict_proba(input_data)[0]
+
+    # تحديد النتيجة والنصوص المصاحبة
+    label = "Malignant (خبيث)" if prediction == 0 else "Benign (حميد)"
+    prob_malignant = probabilities[0] * 100
+    prob_benign = probabilities[1] * 100
+
+    result_text = f"النتيجة المتوقعة: {label}\n\n"
+    result_text += f"احتمالية ورم خبيث: {prob_malignant:.2f}%\n"
+    result_text += f"احتمالية ورم حميد: {prob_benign:.2f}%"
+
+    return result_text
+
+# إنشاء واجهة المستخدم الرسومية
+interface = gr.Interface(
+    fn=predict_cancer,
+    inputs=[
+        gr.Slider(minimum=-10, maximum=20, value=0, label="المكون الرئيسي الأول (PC1)"),
+        gr.Slider(minimum=-10, maximum=15, value=0, label="المكون الرئيسي الثاني (PC2)")
+    ],
+    outputs=gr.Textbox(label="تحليل وتنبؤ النموذج"),
+    title="واجهة فحص وتصنيف سرطان الثدي باستخدام الذكاء الاصطناعي",
+    description="قم بتحريك المؤشرات لتعديل قيم المكونات الرئيسية (PCA) وشاهد تنبؤ نموذج الانحدار اللوجستي فوراً.",
+    theme="soft"
+)
+
+# تشغيل الواجهة
+interface.launch(inline=True, share=True)
