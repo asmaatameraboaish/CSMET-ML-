@@ -1,0 +1,250 @@
+{
+  "ratings": 1000209,
+  "users": 6040,
+  "movies_rated": 3706,
+  "catalog_movies": 3883,
+  "mean_rating": 3.581564453029317,
+  "sparsity": 0.9553163743776871,
+  "ratings_per_user_median": 96.0,
+  "ratings_per_movie_median": 123.5,
+  "quality": {
+    "ratings_before": 1000209,
+    "ratings_after": 1000209,
+    "duplicate_pairs_removed": 0,
+    "invalid_ratings": 0,
+    "unknown_movies": 0,
+    "unknown_users": 0
+  },
+  "rating_distribution": {
+    "1.0": 56174,
+    "2.0": 107557,
+    "3.0": 261197,
+    "4.0": 348971,
+    "5.0": 226310
+  },
+  "top_rated_minimum_count": 50,
+  "most_rated_movies": [
+    {
+      "title": "American Beauty (1999)",
+      "rating_count": 3428,
+      "mean_rating": 4.3173862310385065
+    },
+    {
+      "title": "Star Wars: Episode IV - A New Hope (1977)",
+      "rating_count": 2991,
+      "mean_rating": 4.453694416583082
+    },
+    {
+      "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+      "rating_count": 2990,
+      "mean_rating": 4.292976588628763
+    },
+    {
+      "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+      "rating_count": 2883,
+      "mean_rating": 4.022892819979188
+    },
+    {
+      "title": "Jurassic Park (1993)",
+      "rating_count": 2672,
+      "mean_rating": 3.7638473053892216
+    },
+    {
+      "title": "Saving Private Ryan (1998)",
+      "rating_count": 2653,
+      "mean_rating": 4.337353938937053
+    },
+    {
+      "title": "Terminator 2: Judgment Day (1991)",
+      "rating_count": 2649,
+      "mean_rating": 4.058512646281616
+    },
+    {
+      "title": "Matrix, The (1999)",
+      "rating_count": 2590,
+      "mean_rating": 4.315830115830116
+    },
+    {
+      "title": "Back to the Future (1985)",
+      "rating_count": 2583,
+      "mean_rating": 3.9903213317847466
+    },
+    {
+      "title": "Silence of the Lambs, The (1991)",
+      "rating_count": 2578,
+      "mean_rating": 4.3518231186966645
+    },
+    {
+      "title": "Men in Black (1997)",
+      "rating_count": 2538,
+      "mean_rating": 3.739952718676123
+    },
+    {
+      "title": "Raiders of the Lost Ark (1981)",
+      "rating_count": 2514,
+      "mean_rating": 4.477724741447892
+    },
+    {
+      "title": "Fargo (1996)",
+      "rating_count": 2513,
+      "mean_rating": 4.254675686430561
+    },
+    {
+      "title": "Sixth Sense, The (1999)",
+      "rating_count": 2459,
+      "mean_rating": 4.406262708418057
+    },
+    {
+      "title": "Braveheart (1995)",
+      "rating_count": 2443,
+      "mean_rating": 4.234957020057307
+    },
+    {
+      "title": "Shakespeare in Love (1998)",
+      "rating_count": 2369,
+      "mean_rating": 4.127479949345715
+    },
+    {
+      "title": "Princess Bride, The (1987)",
+      "rating_count": 2318,
+      "mean_rating": 4.3037100949094045
+    },
+    {
+      "title": "Schindler's List (1993)",
+      "rating_count": 2304,
+      "mean_rating": 4.510416666666667
+    },
+    {
+      "title": "L.A. Confidential (1997)",
+      "rating_count": 2288,
+      "mean_rating": 4.219405594405594
+    },
+    {
+      "title": "Groundhog Day (1993)",
+      "rating_count": 2278,
+      "mean_rating": 3.953028972783143
+    }
+  ],
+  "highest_rated_movies": [
+    {
+      "title": "Sanjuro (1962)",
+      "rating_count": 69,
+      "mean_rating": 4.608695652173913
+    },
+    {
+      "title": "Seven Samurai (The Magnificent Seven) (Shichinin no samurai) (1954)",
+      "rating_count": 628,
+      "mean_rating": 4.560509554140127
+    },
+    {
+      "title": "Shawshank Redemption, The (1994)",
+      "rating_count": 2227,
+      "mean_rating": 4.554557700942973
+    },
+    {
+      "title": "Godfather, The (1972)",
+      "rating_count": 2223,
+      "mean_rating": 4.524966261808367
+    },
+    {
+      "title": "Close Shave, A (1995)",
+      "rating_count": 657,
+      "mean_rating": 4.52054794520548
+    },
+    {
+      "title": "Usual Suspects, The (1995)",
+      "rating_count": 1783,
+      "mean_rating": 4.517106001121705
+    },
+    {
+      "title": "Schindler's List (1993)",
+      "rating_count": 2304,
+      "mean_rating": 4.510416666666667
+    },
+    {
+      "title": "Wrong Trousers, The (1993)",
+      "rating_count": 882,
+      "mean_rating": 4.507936507936508
+    },
+    {
+      "title": "Sunset Blvd. (a.k.a. Sunset Boulevard) (1950)",
+      "rating_count": 470,
+      "mean_rating": 4.491489361702127
+    },
+    {
+      "title": "Raiders of the Lost Ark (1981)",
+      "rating_count": 2514,
+      "mean_rating": 4.477724741447892
+    },
+    {
+      "title": "Rear Window (1954)",
+      "rating_count": 1050,
+      "mean_rating": 4.476190476190476
+    },
+    {
+      "title": "Paths of Glory (1957)",
+      "rating_count": 230,
+      "mean_rating": 4.473913043478261
+    },
+    {
+      "title": "Star Wars: Episode IV - A New Hope (1977)",
+      "rating_count": 2991,
+      "mean_rating": 4.453694416583082
+    },
+    {
+      "title": "Third Man, The (1949)",
+      "rating_count": 480,
+      "mean_rating": 4.452083333333333
+    },
+    {
+      "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1963)",
+      "rating_count": 1367,
+      "mean_rating": 4.4498902706656915
+    },
+    {
+      "title": "Wallace & Gromit: The Best of Aardman Animation (1996)",
+      "rating_count": 438,
+      "mean_rating": 4.426940639269406
+    },
+    {
+      "title": "To Kill a Mockingbird (1962)",
+      "rating_count": 928,
+      "mean_rating": 4.425646551724138
+    },
+    {
+      "title": "Double Indemnity (1944)",
+      "rating_count": 551,
+      "mean_rating": 4.415607985480944
+    },
+    {
+      "title": "Casablanca (1942)",
+      "rating_count": 1669,
+      "mean_rating": 4.412822049131217
+    },
+    {
+      "title": "World of Apu, The (Apur Sansar) (1959)",
+      "rating_count": 56,
+      "mean_rating": 4.410714285714286
+    }
+  ],
+  "genre_distribution": {
+    "Drama": 1603,
+    "Comedy": 1200,
+    "Action": 503,
+    "Thriller": 492,
+    "Romance": 471,
+    "Horror": 343,
+    "Adventure": 283,
+    "Sci-Fi": 276,
+    "Children's": 251,
+    "Crime": 211,
+    "War": 143,
+    "Documentary": 127,
+    "Musical": 114,
+    "Mystery": 106,
+    "Animation": 105,
+    "Fantasy": 68,
+    "Western": 68,
+    "Film-Noir": 44
+  }
+}

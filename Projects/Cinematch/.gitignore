@@ -1,0 +1,26 @@
+
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.surprise_data/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local databases
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+database/*.db-*
+database/*.sqlite-*
+
+# Logs and temporary files
+logs/
+tmp/
+*.log

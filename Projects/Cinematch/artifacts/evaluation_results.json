@@ -1,0 +1,35 @@
+{
+  "evaluation_scope": "complete untouched chronological test set",
+  "popularity": {
+    "precision_at_10": 0.05259110665329322,
+    "recall_at_10": 0.028258524257522934,
+    "ndcg_at_10": 0.059151039675357814,
+    "evaluated_users": 5982,
+    "catalog_coverage": 0.024208086531032708
+  },
+  "content": {
+    "precision_at_10": 0.012052825142092945,
+    "recall_at_10": 0.010855679294072057,
+    "ndcg_at_10": 0.01413341850892887,
+    "evaluated_users": 5982,
+    "catalog_coverage": 0.3463816636621169
+  },
+  "collaborative_svd": {
+    "rmse": 0.9027519496666334,
+    "mae": 0.705374031127938,
+    "precision_at_10": 0.04762621196924105,
+    "recall_at_10": 0.026451522334636518,
+    "ndcg_at_10": 0.054564239907409745,
+    "evaluated_users": 5982,
+    "catalog_coverage": 0.30672160700489315
+  },
+  "hybrid": {
+    "precision_at_10": 0.04495152123035775,
+    "recall_at_10": 0.03071751537921304,
+    "ndcg_at_10": 0.05270783558651957,
+    "evaluated_users": 5982,
+    "catalog_coverage": 0.37651300540818955,
+    "rating_prediction_metrics": "not applicable: the hybrid is a ranking blend, not a 1-5 rating predictor"
+  },
+  "hybrid_alpha": 0.8
+}
