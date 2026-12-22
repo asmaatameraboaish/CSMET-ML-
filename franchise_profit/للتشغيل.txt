@@ -1,0 +1,2 @@
+اكتب في الpath 
+streamlit run app.py
