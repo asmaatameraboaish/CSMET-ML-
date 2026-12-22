@@ -1,0 +1,3 @@
+Model,MAE,RMSE,R2
+Linear Regression,633423.496,840964.83,0.904
+Random Forest,348680.347,493601.34,0.967
