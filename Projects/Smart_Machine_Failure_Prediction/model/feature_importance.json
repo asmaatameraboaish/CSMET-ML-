@@ -1,0 +1,42 @@
+[
+    {
+        "Feature":"Rotational speed [rpm]",
+        "Importance":0.2023688097
+    },
+    {
+        "Feature":"Power",
+        "Importance":0.1823978599
+    },
+    {
+        "Feature":"Torque [Nm]",
+        "Importance":0.1823073412
+    },
+    {
+        "Feature":"Tool wear [min]",
+        "Importance":0.1370982323
+    },
+    {
+        "Feature":"Overstrain",
+        "Importance":0.1231535485
+    },
+    {
+        "Feature":"Temp_diff",
+        "Importance":0.0934446835
+    },
+    {
+        "Feature":"Air temperature [K]",
+        "Importance":0.0451592743
+    },
+    {
+        "Feature":"Process temperature [K]",
+        "Importance":0.0258192151
+    },
+    {
+        "Feature":"Type_M",
+        "Importance":0.0041803837
+    },
+    {
+        "Feature":"Type_L",
+        "Importance":0.0040706518
+    }
+]

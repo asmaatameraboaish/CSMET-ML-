@@ -1,0 +1,19 @@
+# Core Scientific & Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Machine Learning & Modeling
+# Pinned to match the scikit-learn version used to serialize model/predictive_maintenance_model.joblib
+scikit-learn==1.9.1
+joblib>=1.6.0
+
+# Data Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Interactive Web Application
+streamlit>=1.30.0
+
+# Jupyter Notebook Support
+nbformat>=5.9.0
+ipykernel>=6.25.0
