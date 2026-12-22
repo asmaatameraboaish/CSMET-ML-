@@ -1,0 +1,6 @@
+﻿Model,Test_Accuracy_Pct,Precision_Macro_Pct,Recall_Macro_Pct,F1_Score_Macro_Pct,ROC_AUC_OvR_Pct,Log_Loss,CV_5Fold_Mean_Pct,CV_5Fold_Std_Pct,Train_Time_ms,Inference_Time_ms_per_Sample
+Random Forest,96.67,96.97,96.67,96.66,98.83,0.1746,96.0,3.89,132.542,0.5059
+Decision Tree,93.33,93.33,93.33,93.33,97.33,1.2246,95.33,3.4,0.964,0.0097
+K-Nearest Neighbors,93.33,94.44,93.33,93.27,99.33,0.1196,97.33,2.49,0.789,0.0647
+Logistic Regression,93.33,93.33,93.33,93.33,99.67,0.174,95.33,4.52,9.636,0.0138
+Gaussian Naive Bayes,96.67,96.97,96.67,96.66,99.0,0.142,94.67,4.0,1.069,0.0224
