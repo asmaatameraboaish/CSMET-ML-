@@ -1,0 +1,60 @@
+{
+ "classes": [
+  {
+   "key": "cardboard",
+   "ar": "كرتون",
+   "en": "Cardboard",
+   "emoji": "📦",
+   "color": "#c98b4b",
+   "tip": "علبة كرتون، ورق مقوى، كراتين التغليف"
+  },
+  {
+   "key": "glass",
+   "ar": "زجاج",
+   "en": "Glass",
+   "emoji": "🍾",
+   "color": "#3fa7a0",
+   "tip": "إزاز، برطمانات، قزاز ملون"
+  },
+  {
+   "key": "metal",
+   "ar": "معدن",
+   "en": "Metal",
+   "emoji": "🥫",
+   "color": "#7c8ba1",
+   "tip": "علب صفيح، كانز، معدن"
+  },
+  {
+   "key": "paper",
+   "ar": "ورق",
+   "en": "Paper",
+   "emoji": "📄",
+   "color": "#4f7cff",
+   "tip": "ورق، جرائد، كراتين ورقية رقيقة"
+  },
+  {
+   "key": "plastic",
+   "ar": "بلاستيك",
+   "en": "Plastic",
+   "emoji": "🧴",
+   "color": "#e0673f",
+   "tip": "بلاستيك، برطمانات بلاستيك، أكياس سميكة"
+  },
+  {
+   "key": "trash",
+   "ar": "مخلفات عامة",
+   "en": "Trash",
+   "emoji": "🗑️",
+   "color": "#8b6bb1",
+   "tip": "مخلفات عامة مش بتتعاد تدويرها"
+  }
+ ],
+ "meta": {
+  "model": "EfficientNet-B0 (CNN) + transfer learning",
+  "input": "224x224 RGB",
+  "dataset": "TrashNet, 2527 images, 6 classes",
+  "test_accuracy": 0.9026,
+  "test_macro_f1": 0.9049,
+  "test_n": 380
+ }
+}
